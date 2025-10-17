@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f17">
+    <title>Youtube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="contianer page">
+
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="playlist">
+                    <h2 class="section-title">🎵 Playlist</h2>
+                    <div id="playlist-container"></div>
+                </div>
+            </aside>
+
+            <main class="main">
+                <form class="form" onsubmit="event.preventDefault(); updateVideo();">
+                    <label for="youtube-url" class="inputlabel">ใส่ชื่อหรือลิ้งเพื่อค้นหา</label>
+                    <div class="url-row">
+                        <input type="text" id="youtube-url" name="youtube-url" placeholder="ใส่ชื่อ หรือ วางลิงค์" required>
+                        <button type="submit" class="btn3" title="Add to playlist">➕</button>
+                        <button type="button" onclick="clearPlaylist(event)" class="btn3" title="Clear playlist">🗑️</button>
+                    </div>
+                </form>
+
+                <div id="quick-results" class="quick-results" style="display:none;"></div>
+
+                <div class="video-container">
+                    <iframe id="youtube-player" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+    <script src="config.js"></script>
+</body>
+</html>
