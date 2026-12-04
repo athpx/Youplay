@@ -33,11 +33,21 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Prepare public site directory
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p _site/img
+          cp index.html style.css script.js _site/
+          cp img/* _site/img/
+          jq -n --arg key "${YOUTUBE_API_KEY:-}" \
+            '"window.YOUPLAY_CONFIG = {\n  YOUTUBE_API_KEY: " + ($key | tojson) + "\n};\nconst config = window.YOUPLAY_CONFIG;\n"' \
+            -r > _site/config.js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # Upload prepared public site directory
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,5 @@
+config.js
+_site/
+.DS_Store
+Thumbs.db
+*.log

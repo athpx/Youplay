@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0f17">
-    <title>Youtube</title>
+    <title>Youplay — Personal Ad-Free Playlist Player</title>
+    <link rel="icon" href="img/icon.ico" type="image/x-icon">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://*.ytimg.com https://img.youtube.com https://yt3.ggpht.com data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://www.googleapis.com https://www.youtube.com; object-src 'none'; base-uri 'self';">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +14,7 @@
     
 </head>
 <body>
-    <div class="contianer page">
+    <div class="container page">
 
         <div class="layout">
             <aside class="sidebar">
@@ -23,19 +25,20 @@
             </aside>
 
             <main class="main">
-                <form class="form" onsubmit="event.preventDefault(); updateVideo();">
+                <form id="search-form" class="form">
                     <label for="youtube-url" class="inputlabel">ใส่ชื่อหรือลิ้งเพื่อค้นหา</label>
                     <div class="url-row">
                         <input type="text" id="youtube-url" name="youtube-url" placeholder="ใส่ชื่อ หรือ วางลิงค์" required>
-                        <button type="submit" class="btn3" title="Add to playlist">➕</button>
-                        <button type="button" onclick="clearPlaylist(event)" class="btn3" title="Clear playlist">🗑️</button>
+                        <button type="submit" id="add-btn" class="btn3" title="Add to playlist">➕</button>
+                        <button type="button" id="clear-btn" class="btn3" title="Clear playlist">🗑️</button>
+                        <button type="button" id="api-key-btn" class="btn3" title="Set YouTube API Key">🔑</button>
                     </div>
                 </form>
 
                 <div id="quick-results" class="quick-results" style="display:none;"></div>
 
                 <div class="video-container">
-                    <iframe id="youtube-player" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div id="youtube-player" class="player-placeholder">Select or paste a YouTube link to start playing</div>
                 </div>
 
 
@@ -43,8 +46,8 @@
         </div>
     </div>
     
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script src="script.js"></script>
     <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
